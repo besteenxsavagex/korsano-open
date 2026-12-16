@@ -1,0 +1,12 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>KORSANO</title><link rel="icon" href="icon.png">
+<style>html,body{margin:0;height:100%;background:#070b16;color:#b8c8e6;font:15px system-ui,sans-serif}main{height:100%;display:grid;place-items:center;text-align:center}img{width:96px;height:96px;border-radius:50%;animation:p 1.6s ease-in-out infinite alternate}@keyframes p{to{opacity:.55}}p{margin-top:14px}</style></head>
+<body><main><div><img src="icon.png" alt=""><p id="s">Открываю Корсано…</p></div></main>
+<script>
+const go = u => location.replace(u.replace(/\/$/, '') + '/' + location.search + location.hash);
+const from = [() => fetch('https://api.github.com/repos/besteenxsavagex/korsano-open/contents/go.json', { cache: 'no-store', headers: { accept: 'application/vnd.github.raw+json' } }), () => fetch('go.json?' + Date.now(), { cache: 'no-store' })];
+(async () => {
+  for (const f of from) { try { const j = await (await f()).json(); if (j.u) return go(atob(j.u)); } catch (e) {} }
+  document.getElementById('s').textContent = 'Компьютер с Корсано сейчас не на связи. Попробуй через минуту.';
+})();
+</script></body></html>
